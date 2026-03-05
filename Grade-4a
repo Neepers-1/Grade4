@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 4 Headquarters</title>
+  <style>
+    :root {
+      --primary: #4A90E2;
+      --secondary: #50E3C2;
+      --accent: #F5A623;
+      --bg: #F4F7F6;
+      --text: #333;
+    }
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif; /* Kid-friendly font */
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      border-top: 5px solid var(--secondary);
+    }
+    .card h2 { margin-top: 0; color: var(--primary); border-bottom: 2px dashed #ccc; padding-bottom: 10px;}
+    
+    /* Schedule Table */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; }
+    
+    /* Free Minutes Tracker */
+    .minutes-display { font-size: 3em; text-align: center; font-weight: bold; color: var(--accent); margin: 10px 0;}
+    .btn-group { display: flex; justify-content: center; gap: 10px; }
+    button { padding: 10px 20px; font-size: 1.2em; cursor: pointer; border: none; border-radius: 8px; background: var(--secondary); color: white; font-weight: bold;}
+    button:hover { filter: brightness(0.9); }
+    button.minus { background: #E74C3C; }
+
+    /* Drag and Drop Roles */
+    .role-zone { min-height: 40px; background: #f9f9f9; border: 2px dashed #ccc; margin-bottom: 10px; padding: 10px; border-radius: 8px;}
+    .student-badge { display: inline-block; background: var(--primary); color: white; padding: 5px 10px; border-radius: 20px; cursor: grab; margin: 2px; }
+    .student-pool { min-height: 50px; background: #eef; padding: 10px; border-radius: 8px; }
+
+    /* Journals & Shoutouts */
+    .journal-link { display: block; padding: 10px; background: #eee; margin-bottom: 5px; text-decoration: none; color: var(--text); border-radius: 5px; }
+    .journal-link:hover { background: var(--secondary); color: white; }
+    .shoutout { background: #FFF9C4; padding: 15px; border-radius: 5px; font-style: italic; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚀 Welcome to Grade 4 HQ!</h1>
+    <p>Today is a great day to learn something new.</p>
+  </header>
+
+  <div class="dashboard">
+    
+    <div class="card" style="border-top-color: #9B59B6;">
+      <h2>📅 Today's Schedule</h2>
+      <table>
+        <tr><th>Time</th><th>Subject</th></tr>
+        <tr><td>8:30 AM</td><td>Morning Meeting</td></tr>
+        <tr><td>9:00 AM</td><td>Math Block</td></tr>
+        <tr><td>10:15 AM</td><td>Recess 🏃‍♂️</td></tr>
+        <tr><td>10:30 AM</td><td>Reading & Journals</td></tr>
+        <tr><td>11:45 AM</td><td>Lunch 🥪</td></tr>
+        <tr><td>12:30 PM</td><td>Science / Social Studies</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-top-color: var(--accent);">
+      <h2>🎉 Free Minutes Tracker</h2>
+      <p style="text-align: center;">Earned for awesome teamwork!</p>
+      <div class="minutes-display" id="minutes-count">15</div>
+      <div class="btn-group">
+        <button class="minus" onclick="updateMinutes(-1)">-1 Min</button>
+        <button onclick="updateMinutes(1)">+1 Min</button>
+        <button onclick="updateMinutes(5)">+5 Mins</button>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color: #E74C3C;">
+      <h2>🛠️ Classroom Roles</h2>
+      <p>Drag a student to their job for the week!</p>
+      
+      <strong>Line Leader:</strong>
+      <div class="role-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+      
+      <strong>Paper Passer:</strong>
+      <div class="role-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+      
+      <strong>Available Students:</strong>
+      <div class="student-pool" id="pool" ondrop="drop(event)" ondragover="allowDrop(event)">
+        <div class="student-badge" draggable="true" ondragstart="drag(event)" id="s1">Emma</div>
+        <div class="student-badge" draggable="true" ondragstart="drag(event)" id="s2">Liam</div>
+        <div class="student-badge" draggable="true" ondragstart="drag(event)" id="s3">Olivia</div>
+        <div class="student-badge" draggable="true" ondragstart="drag(event)" id="s4">Noah</div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top-color: #34495E;">
+      <h2>✍️ Writing Journals</h2>
+      <p>Click below to open your prompt:</p>
+      <a href="#" class="journal-link">Prompt 1: If I ruled the world...</a>
+      <a href="#" class="journal-link">Prompt 2: My favorite weekend memory</a>
+      <a href="#" class="journal-link">Prompt 3: Invent a new animal</a>
+    </div>
+
+    <div class="card" style="border-top-color: #2ECC71;">
+      <h2>🌟 Shoutout Board</h2>
+      <div class="shoutout">
+        "Huge shoutout to <strong>Noah</strong> for helping clean up the art supplies without being asked!" <br><em>- The Teacher</em>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- Free Minutes Logic ---
+    let minutes = 15;
+    function updateMinutes(change) {
+      minutes += change;
+      if (minutes < 0) minutes = 0; // Don't let it go below zero
+      document.getElementById('minutes-count').innerText = minutes;
+    }
+
+    // --- Drag and Drop Logic ---
+    function allowDrop(ev) {
+      ev.preventDefault();
+    }
+
+    function drag(ev) {
+      ev.dataTransfer.setData("text", ev.target.id);
+    }
+
+    function drop(ev) {
+      ev.preventDefault();
+      var data = ev.dataTransfer.getData("text");
+      // Only append if dropping into a role-zone or student-pool
+      if(ev.target.classList.contains('role-zone') || ev.target.classList.contains('student-pool')) {
+        ev.target.appendChild(document.getElementById(data));
+      }
+    }
+  </script>
+</body>
+</html>
